@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: polymarket
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/polymarket
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+    driver-class-name: org.postgresql.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: ${JPA_DDL_AUTO:update}
+    show-sql: ${JPA_SHOW_SQL:true}
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+    open-in-view: false
+
+  thymeleaf:
+    cache: ${THYMELEAF_CACHE:false}
+    prefix: classpath:/templates/
+    suffix: .html
+    encoding: UTF-8
+
+server:
+  port: ${SERVER_PORT:8080}
+
+# JWT settings. The secret MUST be at least 32 bytes (256 bits) for HS256.
+# Override JWT_SECRET in production with a strong, random value.
+jwt:
+  secret: ${JWT_SECRET_KEY}
+  # Token lifetime in milliseconds (default 24h).
+  expiration-ms: ${JWT_EXPIRATION_MS:86400000}
+
+logging:
+  level:
+    org.springframework.security: INFO
+    org.hibernate.SQL: DEBUG
